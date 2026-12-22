@@ -1,31 +1,35 @@
-import js from "@eslint/js";
-import globals from "globals";
-import { defineConfig } from "eslint/config";
+// @ts-check
+import eslint from '@eslint/js';
+import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
 
-export default defineConfig([
-  { 
-    ignores: ["node_modules/", "coverage/", ".dist/"],
-    files: ["**/*.{js,mjs,cjs}"], 
-    plugins: { js }, 
-    extends: ["js/recommended"], 
-    languageOptions: { 
-      globals: { 
-        ...globals.browser,
-        ...globals.node
-      } 
-    },
-    rules: {
-      "no-unused-vars": ["error", { "argsIgnorePattern": "^_" }]
-    }
+export default tseslint.config(
+  {
+    ignores: ['eslint.config.mjs'],
   },
-  { 
-    files: ["**/*.test.js", "**/*.spec.js", "**/__tests__/**/*.js"],
-    languageOptions: { 
+  eslint.configs.recommended,
+  ...tseslint.configs.recommendedTypeChecked,
+  eslintPluginPrettierRecommended,
+  {
+    languageOptions: {
       globals: {
+        ...globals.node,
         ...globals.jest,
-        ...globals.node
-      }
-    }
+      },
+      sourceType: 'commonjs',
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
   },
-  { files: ["**/*.js"], languageOptions: { sourceType: "commonjs" } },
-]);
+  {
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'off',
+      '@typescript-eslint/no-floating-promises': 'warn',
+      '@typescript-eslint/no-unsafe-argument': 'warn',
+      "prettier/prettier": ["error", { endOfLine: "auto" }],
+    },
+  },
+);
