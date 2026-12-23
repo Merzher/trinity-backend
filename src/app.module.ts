@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
+import { APP_FILTER } from '@nestjs/core';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { AllExceptionsFilter } from './common/filters/http-exception.filter';
 import { AiModule } from './modules/ai/ai.module';
 import { DealsModule } from './modules/deals/deals.module';
 import { DisputesModule } from './modules/disputes/disputes.module';
@@ -22,6 +24,12 @@ import { WalletsModule } from './modules/wallets/wallets.module';
     HealthModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    {
+      provide: APP_FILTER,
+      useClass: AllExceptionsFilter,
+    },
+  ],
 })
 export class AppModule {}
