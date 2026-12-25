@@ -43,17 +43,31 @@ cd trinity-backend
 npm run start:dev
 ```
 
-Add the database adapter, Stellar SDK, validation, authentication,
-queue, and observability dependencies as architecture decisions are
-finalized. Run PostgreSQL locally through Docker Compose.
+Start PostgreSQL locally with Docker Compose:
+
+```bash
+docker compose up -d postgres
+```
+
+The API uses the `DATABASE_URL` environment variable with the NestJS
+TypeORM PostgreSQL adapter. Schema synchronization is disabled; apply
+migrations as a controlled release step.
 
 ### Environment configuration
 
-Create `.env` from `.env.example`. Include `PORT`, `DATABASE_URL`, JWT
-signing secret, CORS origins, Stellar network/passphrase, Stellar
-RPC/Horizon endpoints, contract IDs, explorer base URL, queue
-connection, and server-side AI provider credentials. Use a secret
-manager in hosted environments. Never commit real values.
+Create `.env` from `.env.example`. At minimum set:
+
+- `PORT` - HTTP port for the API server.
+- `DATABASE_URL` - PostgreSQL connection string used by the NestJS TypeORM adapter.
+
+Example:
+
+```env
+PORT=3000
+DATABASE_URL=postgresql://trinity:trinity@localhost:5432/trinity
+```
+
+Use a secret manager in hosted environments. Never commit real values.
 
 ### Development workflow
 
