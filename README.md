@@ -55,6 +55,17 @@ RPC/Horizon endpoints, contract IDs, explorer base URL, queue
 connection, and server-side AI provider credentials. Use a secret
 manager in hosted environments. Never commit real values.
 
+### API versioning
+
+The API is versioned by URI and exposed under the `/api/v1` base path.
+
+- Base URL (local): `http://localhost:3000/api/v1`
+- Example: `GET /api/v1/health/status`
+- Example: `GET /api/v1/users/status`
+
+All controller routes are served under this prefix. Future breaking API
+changes should be introduced under a new versioned prefix.
+
 ### Development workflow
 
 1.  Pick the next unchecked task and create a focused branch.

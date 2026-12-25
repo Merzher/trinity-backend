@@ -4,11 +4,11 @@ import { AppModule } from './app.module';
 import { JsonLogger } from './common/logging/json-logger.service';
 import './common/logging/request-id';
 
-async function bootstrap() {
+async function bootstrap(): Promise<void> {
   const logger = new JsonLogger();
   const app = await NestFactory.create(AppModule, { logger });
-async function bootstrap(): Promise<void> {
-  const app = await NestFactory.create(AppModule);
+
+  app.setGlobalPrefix('api/v1');
 
   app.useGlobalPipes(
     new ValidationPipe({
@@ -21,10 +21,11 @@ async function bootstrap(): Promise<void> {
     }),
   );
 
-  await app.listen(process.env.PORT ?? 3000);
+  const port = process.env.PORT ?? 3000;
+  await app.listen(port);
   logger.log('application.started', {
     context: 'Bootstrap',
-    port: process.env.PORT ?? 3000,
+    port,
   });
 }
 
