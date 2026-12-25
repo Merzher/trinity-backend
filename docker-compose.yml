@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: trinity
+      POSTGRES_PASSWORD: trinity
+      POSTGRES_DB: trinity
+    ports:
+      - "5432:5432"
+    volumes:
+      - trinity_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trinity -d trinity"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  trinity_postgres_data:
