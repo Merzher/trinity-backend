@@ -58,6 +58,24 @@ Create `.env` from `.env.example`.
 
 Configuration is loaded through NestJS typed config and validated at startup; invalid values fail fast before the server starts. Use a secret manager in hosted environments and never commit real values.
 
+### Health checks
+
+The health module exposes endpoints for process liveness and service readiness:
+
+- `GET /health/liveness` - returns `200` when the application process is running.
+- `GET /health/readiness` - returns `200` when the service is ready to handle traffic, or `503` with check details when a dependency is not ready.
+- `GET /health/status` - lightweight module status for basic checks.
+### API versioning
+
+The API is versioned by URI and exposed under the `/api/v1` base path.
+
+- Base URL (local): `http://localhost:3000/api/v1`
+- Example: `GET /api/v1/health/status`
+- Example: `GET /api/v1/users/status`
+
+All controller routes are served under this prefix. Future breaking API
+changes should be introduced under a new versioned prefix.
+
 ### Development workflow
 
 1.  Pick the next unchecked task and create a focused branch.
