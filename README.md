@@ -49,11 +49,22 @@ finalized. Run PostgreSQL locally through Docker Compose.
 
 ### Environment configuration
 
-Create `.env` from `.env.example`. Include `PORT`, `DATABASE_URL`, JWT
-signing secret, CORS origins, Stellar network/passphrase, Stellar
-RPC/Horizon endpoints, contract IDs, explorer base URL, queue
-connection, and server-side AI provider credentials. Use a secret
-manager in hosted environments. Never commit real values.
+Use profile-specific environment files for each deployment target:
+
+- `.env.local.example` (local development)
+- `.env.testnet.example` (testnet)
+- `.env.staging.example` (staging)
+- `.env.production.example` (production)
+
+Select a profile with `APP_ENV` (defaults to `local`). The app loads `.env.<APP_ENV>` first, then falls back to `.env`.
+
+Example:
+
+```bash
+APP_ENV=testnet npm run start:dev
+```
+
+Keep secrets out of git. Use a secret manager in hosted environments and never commit real values.
 
 ### Development workflow
 
