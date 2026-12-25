@@ -49,11 +49,14 @@ finalized. Run PostgreSQL locally through Docker Compose.
 
 ### Environment configuration
 
-Create `.env` from `.env.example`. Include `PORT`, `DATABASE_URL`, JWT
-signing secret, CORS origins, Stellar network/passphrase, Stellar
-RPC/Horizon endpoints, contract IDs, explorer base URL, queue
-connection, and server-side AI provider credentials. Use a secret
-manager in hosted environments. Never commit real values.
+Create `.env` from `.env.example`.
+
+- `NODE_ENV` - `development`, `test`, or `production` (defaults to `development`).
+- `PORT` - HTTP port for the NestJS server (defaults to `3000`).
+- `DATABASE_URL` - PostgreSQL connection string (validated as a Postgres URI when provided).
+- `JWT_SECRET`, `CORS_ORIGINS`, Stellar, queue, and AI provider variables are documented in `.env.example`.
+
+Configuration is loaded through NestJS typed config and validated at startup; invalid values fail fast before the server starts. Use a secret manager in hosted environments and never commit real values.
 
 ### Development workflow
 

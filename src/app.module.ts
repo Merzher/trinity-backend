@@ -1,15 +1,14 @@
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
-import { APP_INTERCEPTOR } from '@nestjs/core';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { JsonLogger } from './common/logging/json-logger.service';
-import { RequestLoggingInterceptor } from './common/logging/request-logging.interceptor';
-import { RequestIdMiddleware } from './common/middleware/request-id.middleware';
-import { Module } from '@nestjs/common';
-import { APP_FILTER } from '@nestjs/core';
+import { ConfigModule } from '@nestjs/config';
+import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AllExceptionsFilter } from './common/filters/http-exception.filter';
+import { JsonLogger } from './common/logging/json-logger.service';
+import { RequestLoggingInterceptor } from './common/logging/request-logging.interceptor';
+import { RequestIdMiddleware } from './common/middleware/request-id.middleware';
+import appConfig from './config/app.config';
+import { envValidationSchema } from './config/env.validation';
 import { AiModule } from './modules/ai/ai.module';
 import { DealsModule } from './modules/deals/deals.module';
 import { DisputesModule } from './modules/disputes/disputes.module';
@@ -21,6 +20,11 @@ import { WalletsModule } from './modules/wallets/wallets.module';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      load: [appConfig],
+      validationSchema: envValidationSchema,
+    }),
     UsersModule,
     WalletsModule,
     DealsModule,
@@ -38,13 +42,12 @@ import { WalletsModule } from './modules/wallets/wallets.module';
       provide: APP_INTERCEPTOR,
       useClass: RequestLoggingInterceptor,
     },
-  ],
-  exports: [JsonLogger],
     {
       provide: APP_FILTER,
       useClass: AllExceptionsFilter,
     },
   ],
+  exports: [JsonLogger],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer): void {
