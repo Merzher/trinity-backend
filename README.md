@@ -55,6 +55,13 @@ RPC/Horizon endpoints, contract IDs, explorer base URL, queue
 connection, and server-side AI provider credentials. Use a secret
 manager in hosted environments. Never commit real values.
 
+### Health checks
+
+The health module exposes endpoints for process liveness and service readiness:
+
+- `GET /health/liveness` - returns `200` when the application process is running.
+- `GET /health/readiness` - returns `200` when the service is ready to handle traffic, or `503` with check details when a dependency is not ready.
+- `GET /health/status` - lightweight module status for basic checks.
 ### API versioning
 
 The API is versioned by URI and exposed under the `/api/v1` base path.
